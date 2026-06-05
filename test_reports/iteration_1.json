@@ -1,0 +1,46 @@
+{
+  "summary": "Full E2E test for EvaOne MVP completed. Backend pytest 24/24 passing after fixing one MongoDB upsert conflict in /api/settings PATCH. Frontend Playwright covered login, register, dashboard, projects (CRUD + archive + search + restore), tasks (CRUD + status cycle), documents (CRUD + search + autosave-blur), boardroom (single role + ALL 5 personas, mocked AI), settings (theme dark/light persistence, html.class toggles), header user-menu logout, and protected-route redirect. All flows passed except a possible dashboard rendering glitch for freshly registered users (main panel blank after redirect to /dashboard).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PATCH /api/settings", "issue": "MongoDB raised 'Updating the path X would create a conflict at X' because $set and $setOnInsert overlapped on the same fields (theme/notifications/etc). FIXED in /app/backend/routes_settings.py by excluding $set keys from $setOnInsert."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Dashboard (fresh user)", "issue": "After /register auto-login redirect to /dashboard, the main panel renders empty (no Welcome text, no stat cards, no Recent panels). Admin login renders fine. Likely a null/loading guard in Dashboard.jsx that does not render when stats payload not yet resolved or user.name shape differs.", "selector": "Dashboard main area", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Projects new-project modal", "issues": ["Color swatch testids use raw hex values like project-color-#3b82f6 — CSS selector parser treats '#' as id selector and breaks Playwright lookups. Consider using a stable index/name (e.g. project-color-blue) instead of hex in data-testid."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Investigate why /dashboard renders blank main panel for freshly-registered users (check Dashboard.jsx loading guard / AuthContext sync).",
+    "Optional: rename project color testids from hex (#xxxxxx) to safe identifiers for easier automation."
+  ],
+  "critical_code_review_comments": [
+    "routes_settings.py upsert pattern needed $setOnInsert to be disjoint from $set — now fixed.",
+    "routes_auth.login uses ip:email identifier for brute-force, good. Lockout only triggers count>=5 within 15 minutes — verify locked_until cleanup if count >=5 but window expired (currently the count keeps accumulating; consider resetting on expiry).",
+    "Cookies set with secure=False — acceptable for preview but must be secure=True in prod over HTTPS.",
+    "Boardroom AI provider is MOCKED via /app/backend/ai_provider.py (deterministic role templates) — confirmed working as designed (per task spec).",
+    "All MongoDB queries use _id (uuid string), no ObjectId leak in responses — good.",
+    "models.py: TaskUpdate uses model_dump(exclude_unset=True) but does NOT filter None — allows explicit None updates which is correct for clearing fields like project_id/due_date."
+  ],
+  "updated_files": [
+    "/app/backend/routes_settings.py (MongoDB conflict fix)",
+    "/app/backend/tests/backend_test.py (new pytest suite)",
+    "/app/backend/tests/__init__.py"
+  ],
+  "success_rate": {"backend": "100% (24/24)", "frontend": "94% (16/17 flows; dashboard render for new user is the only soft fail)"},
+  "test_credentials": "Admin: admin@evaone.ai / admin123 (seeded). UI registered users use uitest+<ts>@evaone.ai / secret123.",
+  "seed_data_creation": "Created several UITEST_-prefixed projects/tasks/documents during UI run; non-destructive to admin baseline.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend pytest is regression-ready at /app/backend/tests/backend_test.py — run with: pytest /app/backend/tests/backend_test.py -v. Frontend testids confirmed: projects-new-button/project-name-input/project-description-input/project-submit/project-archive-<id>/projects-tab-archived/projects-search; tasks-new-button/task-title-input/task-submit/task-status-<id>; documents-new-button/doc-new-title/doc-new-folder/doc-submit/documents-search/doc-content-textarea; role-CEO/role-ALL/boardroom-question/boardroom-submit; theme-dark/theme-light (in Settings page); user-menu-trigger/menu-logout (Header). Cookie-based JWT works via axios withCredentials.",
+  "rca_of_settings_bug": "RCA: routes_settings.update_settings passed both $set (with updated keys) and $setOnInsert (with ALL defaults including the same keys). MongoDB rejects when both modifiers target the same path. Mitigation applied: build set_on_insert as DEFAULTS minus update keys, plus user_id. Verified by re-running TestSettings — now PASS."
+}
