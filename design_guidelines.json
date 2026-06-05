@@ -1,0 +1,157 @@
+{
+  "project_name": "EvaOne",
+  "domain": "SaaS / AI Executive Operating System",
+  "theme": "dark",
+  "archetype": "4 (Swiss & High-Contrast - Dark Variant) combined with 5 (Luxury)",
+  "design_philosophy": {
+    "core_principles": [
+      "Layered darkness over flat black for depth",
+      "Content-first layout with modular bento-style grids",
+      "Minimal, intentional motion (no bouncy animations)",
+      "High contrast typography for scanability",
+      "Dimmer sidebar to emphasize main content space"
+    ],
+    "inspirations": ["Linear", "Apple", "Notion", "OpenAI"]
+  },
+  "typography": {
+    "fonts": {
+      "headings": "Outfit, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "rules": {
+      "h1": "text-4xl sm:text-5xl font-semibold tracking-tight leading-none",
+      "h2": "text-2xl sm:text-3xl font-medium tracking-tight",
+      "h3": "text-xl font-medium tracking-tight",
+      "body": "text-sm sm:text-base font-normal leading-relaxed text-zinc-400",
+      "labels": "text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500",
+      "anti_patterns": [
+        "Do not use Inter for headings.",
+        "Do not use generic weights; prefer font-medium or font-semibold for headings, font-normal for body."
+      ]
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#0A0A0A",
+      "surface": "#121212",
+      "surface_elevated": "#18181B",
+      "glass": "rgba(18, 18, 18, 0.7)"
+    },
+    "border": {
+      "default": "rgba(255, 255, 255, 0.08)",
+      "focus": "rgba(255, 255, 255, 0.2)"
+    },
+    "text": {
+      "primary": "#FAFAFA",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "accent": {
+      "primary": "#FFFFFF",
+      "primary_foreground": "#000000",
+      "primary_hover": "#E4E4E7",
+      "secondary": "rgba(255, 255, 255, 0.1)",
+      "secondary_foreground": "#FAFAFA",
+      "danger": "#EF4444",
+      "success": "#10B981"
+    }
+  },
+  "layout_and_spacing": {
+    "scale": "Generous spacing. Use p-6, p-8 for containers.",
+    "dashboard_grid": {
+      "type": "MODE B: THE CONTROL ROOM GRID",
+      "columns": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4",
+      "gap": "gap-4 md:gap-6",
+      "rules": "Every pixel utilized. Use h-full on children. No jagged bottoms."
+    },
+    "sidebar": "Dimmed background (#0A0A0A or #000000), 1px right border (border-white/5). Persistent on desktop, hidden in hamburger on mobile.",
+    "header": "Sticky glassmorphism (backdrop-blur-xl bg-[#0A0A0A]/70) with 1px bottom border."
+  },
+  "surface_strategies": {
+    "cards": {
+      "style": "Flat Solid or Subtle Glass",
+      "classes": "bg-[#121212] border border-white/10 rounded-xl overflow-hidden",
+      "hover": "hover:border-white/20 transition-colors duration-200"
+    },
+    "modals": {
+      "style": "Glassmorphism / Crystal",
+      "classes": "bg-[#0A0A0A]/80 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
+    }
+  },
+  "motion": {
+    "rules": [
+      "Micro-interactions only. No large page-level dramatic bounces.",
+      "Hover states: transition-colors duration-200 ease-out",
+      "Active states: scale-[0.98]",
+      "Dialogs: subtle fade and slide up (translate-y-2 to translate-y-0)"
+    ]
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-white text-black hover:bg-zinc-200 rounded-lg px-4 py-2 font-medium transition-all",
+      "secondary": "bg-transparent border border-white/10 text-white hover:bg-white/5 rounded-lg px-4 py-2 transition-all",
+      "ghost": "bg-transparent text-zinc-400 hover:text-white hover:bg-white/5 rounded-lg px-4 py-2 transition-all"
+    },
+    "inputs": {
+      "default": "bg-[#0A0A0A] border border-white/10 rounded-lg px-3 py-2 text-white placeholder:text-zinc-600 focus:border-white/30 focus:outline-none focus:ring-1 focus:ring-white/30 transition-all"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "strokeWidth={1.5} for a lighter, premium feel."
+    },
+    "testing": "All interactive elements MUST have data-testid attributes (e.g., data-testid='login-button')."
+  },
+  "media": {
+    "avatars": [
+      {
+        "role": "CEO",
+        "url": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMGF2YXRhcnxlbnwwfHx8fDE3ODA1MTU5NTN8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Male CEO in black shirt"
+      },
+      {
+        "role": "COO",
+        "url": "https://images.unsplash.com/photo-1607746882042-944635dfe10e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMGF2YXRhcnxlbnwwfHx8fDE3ODA1MTU5NTN8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Female COO in checked shirt"
+      },
+      {
+        "role": "CFO",
+        "url": "https://images.unsplash.com/photo-1527980965255-d3b416303d12?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMGF2YXRhcnxlbnwwfHx8fDE3ODA1MTU5NTN8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Male CFO smiling"
+      },
+      {
+        "role": "CTO",
+        "url": "https://images.pexels.com/photos/20157010/pexels-photo-20157010.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Male CTO in suit"
+      },
+      {
+        "role": "CMO",
+        "url": "https://images.unsplash.com/photo-1740252117070-7aa2955b25f8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMGF2YXRhcnxlbnwwfHx8fDE3ODA1MTU5NTN8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract AI avatar for CMO"
+      }
+    ],
+    "backgrounds": [
+      {
+        "use_case": "Login / Landing abstract texture",
+        "url": "https://images.unsplash.com/photo-1710438399422-2fca27686bcd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRhcmslMjBwcmVtaXVtJTIwdGV4dHVyZXxlbnwwfHx8fDE3ODA3MDA4NjN8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Dark abstract wavy lines"
+      },
+      {
+        "use_case": "Subtle grain / texture",
+        "url": "https://images.unsplash.com/photo-1567095751004-aa51a2690368?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRhcmslMjBwcmVtaXVtJTIwdGV4dHVyZXxlbnwwfHx8fDE3ODA3MDA4NjN8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Gray and blue dark wallpaper texture"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install Outfit and Inter fonts (e.g., via next/font or Google Fonts in index.html).",
+    "Use Lucide-react for all icons, setting strokeWidth to 1.5.",
+    "Ensure the sidebar layout is persistent on desktop and tucked away in a hamburger menu on mobile.",
+    "Use pure white text for headings to pop against the #0A0A0A background. Body text should be zinc-400.",
+    "Implement minimal glassmorphism only for sticky headers and modals.",
+    "Do not use generic blue/purple SaaS colors. Stick to the monochromatic Obsidian/White scheme with subtle red/green for status.",
+    "Use the Control Room Bento Grid for the main dashboard layout.",
+    "Add data-testid attributes to all form inputs, buttons, and navigation links.",
+    "Utilize the provided avatar URLs for the Boardroom AI executive persona components."
+  ]
+}
