@@ -4,7 +4,14 @@ import { Plus, Search, Archive, ArchiveRestore, Trash2, X, FolderKanban, Loader2
 import { PageLoader, EmptyState } from "../components/States";
 import { toast } from "sonner";
 
-const COLORS = ["#FFFFFF", "#F59E0B", "#10B981", "#3B82F6", "#EC4899", "#A78BFA"];
+const COLORS = [
+  { hex: "#FFFFFF", name: "white" },
+  { hex: "#F59E0B", name: "amber" },
+  { hex: "#10B981", name: "emerald" },
+  { hex: "#3B82F6", name: "blue" },
+  { hex: "#EC4899", name: "pink" },
+  { hex: "#A78BFA", name: "violet" },
+];
 
 export default function Projects() {
   const [items, setItems] = useState(null);
@@ -182,12 +189,12 @@ export default function Projects() {
                 <div className="flex gap-2">
                   {COLORS.map((c) => (
                     <button
-                      key={c} type="button"
-                      onClick={() => setForm({ ...form, color: c })}
-                      data-testid={`project-color-${c}`}
-                      className={`w-7 h-7 rounded-full transition-transform ${form.color === c ? "ring-2 ring-white scale-110" : "hover:scale-110"}`}
-                      style={{ backgroundColor: c }}
-                      aria-label={`Color ${c}`}
+                      key={c.hex} type="button"
+                      onClick={() => setForm({ ...form, color: c.hex })}
+                      data-testid={`project-color-${c.name}`}
+                      className={`w-7 h-7 rounded-full transition-transform ${form.color === c.hex ? "ring-2 ring-white scale-110" : "hover:scale-110"}`}
+                      style={{ backgroundColor: c.hex }}
+                      aria-label={`Color ${c.name}`}
                     />
                   ))}
                 </div>

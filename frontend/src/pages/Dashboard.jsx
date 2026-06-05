@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../api/client";
 import { useAuth } from "../contexts/AuthContext";
-import { PageLoader } from "../components/States";
 import {
   FolderKanban, CheckSquare, FileText, MessageSquare,
   Plus, ArrowUpRight, Flame, Sparkles
@@ -34,15 +33,20 @@ const PRIORITY_DOT = {
 
 const STATUS_LABEL = { todo: "To do", in_progress: "In progress", done: "Done" };
 
+const EMPTY = {
+  stats: { projects_active: 0, projects_archived: 0, tasks_open: 0, tasks_done: 0, tasks_urgent: 0, documents: 0, ai_conversations: 0 },
+  recent_tasks: [], recent_projects: [], recent_documents: [],
+};
+
 export default function Dashboard() {
   const { user } = useAuth();
-  const [data, setData] = useState(null);
+  const [data, setData] = useState(EMPTY);
 
   useEffect(() => {
-    api.get("/dashboard/stats").then((r) => setData(r.data));
+    let alive = true;
+    api.get("/dashboard/stats").then((r) => { if (alive) setData(r.data); }).catch(() => {});
+    return () => { alive = false; };
   }, []);
-
-  if (!data) return <PageLoader />;
 
   const { stats, recent_tasks, recent_projects, recent_documents } = data;
   const firstName = (user?.name || "there").split(" ")[0];
